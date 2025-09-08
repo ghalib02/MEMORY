@@ -1,0 +1,60 @@
+// Testbench:  
+module tb;  
+reg rd_en,wr_en,clk=0,rst;  
+reg [7:0]wr_da,rd_add,wr_add;  
+wire[7:0]rd_da; 
+initial rst = 0; 
+
+// Instantiate DUT 
+mem uut(.rd_en(rd_en),
+.wr_en(wr_en),
+.clk(clk),.rst(rst), 
+.wr_da(wr_da),
+.rd_add(rd_add),
+.wr_add(wr_add),
+.rd_da(rd_da));  
+
+//clock generation 
+ always #5 clk=~clk; 
+
+// Reset logic
+       initial  
+          forever  
+               begin  
+              #5000 rst = 1; 
+                 #10 rst = 0;  
+              end 
+
+// Task to perform write + read
+task funct();  
+@(posedge clk)  
+          begin  
+             wr_en=1; wr_da=$random; wr_add=$random;  
+             #100  
+             wr_en=0;  
+             #1  
+             rd_en=1; rd_add=$random;  
+             #100 rd_en=0;  
+             #1 wr_en=1;  
+          end  
+endtask 
+
+// Apply 100 transactions
+initial  
+     begin  
+         rst = 0;  
+         wr_en = 0;  
+         rd_en = 0;  
+         repeat(100) funct(); 
+     end 
+
+// Dump waveform for GTKWave  
+initial 
+  begin 
+    $dumpfile("dump.vcd"); 
+    $dumpvars; 
+    #10000 
+    $finish; 
+ end 
+
+endmodule

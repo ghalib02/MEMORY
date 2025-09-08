@@ -1,0 +1,31 @@
+// RTL code: 
+module mem(input rd_en,wr_en,clk,rst,  
+           input [7:0]wr_da,rd_add,wr_add,  
+           output reg [7:0]rd_da);  
+integer i;  
+// Declare memory of 256 bytes (8-bit each)
+reg [7:0]mem[255:0];  
+// reset logic 
+ always @(posedge clk) 
+             begin 
+              if (rst) 
+                   begin 
+                      for(i=0;i<=255;i=i+1) 
+                     mem[i]<=0; 
+                   rd_da<=0; 
+                  end  
+// write operation 
+             else 
+                 begin  
+                    if(wr_en) 
+                       begin 
+                           mem[wr_add]<=wr_da; 
+                       end  
+// rd operation 
+                    if(rd_en) 
+                       begin 
+                          rd_da<=mem[rd_add]; 
+                       end  
+                 end  
+             end  
+endmodule
