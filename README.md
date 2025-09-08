@@ -1,52 +1,56 @@
+# MEMORY Project  
 
-## ⚡ Memory Module Description
-- **Inputs**
-  - `clk` : Clock signal
-  - `rst` : Active-high reset
-  - `wr_en` : Write enable
-  - `rd_en` : Read enable
-  - `wr_da [7:0]` : Write data
-  - `wr_add [7:0]` : Write address
-  - `rd_add [7:0]` : Read address  
-
-- **Output**
-  - `rd_da [7:0]` : Read data  
+This project implements an **8-bit Memory (RAM) module** in Verilog along with a **testbench**. The design supports **read, write, and reset operations** and has been simulated using **Xilinx Vivado ISE 14.7**.  
 
 ---
 
-## ▶️ Simulation in Vivado ISE 14.7
-
-### 1. Open Vivado ISE 14.7
-- Launch **ISE Design Suite 14.7**  
-- Create a new project (RTL Project).  
-- Select any FPGA device (e.g., pynq-zu, zynq 700).  
-
-### 2. Add RTL and Testbench
-- Add `mem.v` as **Design Source**  
-- Add `tb.v` as **Simulation Source**  
-- Set `tb` as the **Top Module**  
-
-### 3. Run Simulation
-- Go to **Simulation → Behavioral Simulation**  
-- ISim (Xilinx Simulator) will launch  
-- Run the simulation for sufficient time (e.g., 10 µs)  
-
-### 4. View Waveform
-- Add signals (`clk`, `rst`, `wr_en`, `rd_en`, `wr_da`, `rd_da`, etc.) to the waveform window  
-- Observe memory reset, writes, and read operations  
+## 📂 Repository Contents  
+- `RTL_code_RAM` → RTL code for the memory module  
+- `Tb_code_RAM` → Testbench to verify the functionality  
+- `scematic.jpg` → Block diagram / schematic of the memory design  
+- `waveform.png` → Simulation output waveform  
+- `README.md` → Documentation for the project  
 
 ---
 
-## 📊 Example Results
-- Reset clears memory  
-- Random data written to memory locations  
-- Reads return correct data (verified in waveform or console logs)  
+## ⚙️ Features  
+- 8-bit wide memory  
+- 256 memory locations (`mem[255:0]`)  
+- Synchronous **reset** clears the memory  
+- Write operation using `wr_en`  
+- Read operation using `rd_en`  
 
 ---
 
-
+## 🚀 Simulation (Vivado ISE 14.7)  
+1. Open Vivado/ISE project and add the RTL + testbench files  
+2. Set `Tb_code_RAM` as the top module  
+3. Run simulation  
+4. Open **waveform viewer** → observe read/write operations  
 
 ---
+
+## 🖼️ Results  
+
+### Schematic  
+![Schematic](scematic.jpg)  
+
+### Waveform  
+![Waveform](waveform.png)  
+
+---
+
+## 📌 How to Run (Open Source Option)  
+```bash
+# Compile RTL and TB
+iverilog -o mem_tb RTL_code_RAM Tb_code_RAM
+
+# Run simulation
+vvp mem_tb
+
+# View waveform (GTKWave)
+gtkwave dump.vcd
+
 
 ## 👨‍💻 Author
   
