@@ -53,4 +53,4 @@ gtkwave dump.vcd
 
 
 ## 👨‍💻 Author
-  
+  GHALIB BIN ABDULLAH
